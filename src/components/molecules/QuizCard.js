@@ -1,11 +1,15 @@
 import { h } from '../../utils/dom.js';
 import { Card } from './Card.js';
-import { Badge } from '../atoms/index.js';
+import { Badge, Icon } from '../atoms/index.js';
 import { isKeyUnlocked, unlockKey } from '../../utils/store.js';
 
 export function QuizCard({ unitId, question, options, answer, explanation }) {
   const unlockedInitially = isKeyUnlocked(unitId);
-  const badgeEl = Badge(unlockedInitially ? '🔑 Key Unlocked' : '🔒 Unit Challenge');
+  const badgeEl = Badge(
+    unlockedInitially ? 'Key Unlocked' : 'Unit Challenge',
+    'accent',
+    unlockedInitially ? 'key' : 'lock'
+  );
   const feedbackEl = h('p', { class: 'quiz-feedback', 'aria-live': 'polite' });
 
   const optionBtns = options.map(opt => {
@@ -22,7 +26,10 @@ export function QuizCard({ unitId, question, options, answer, explanation }) {
   });
 
   if (unlockedInitially) {
-    feedbackEl.textContent = `🎉 Already unlocked! ${explanation}`;
+    feedbackEl.replaceChildren(
+      Icon('checkCircle', { size: 16 }),
+      h('span', {}, `Already unlocked. ${explanation}`)
+    );
     feedbackEl.className = 'quiz-feedback is-visible is-ok';
   }
 
@@ -31,13 +38,16 @@ export function QuizCard({ unitId, question, options, answer, explanation }) {
 
     if (choice === answer) {
       clickedBtn.classList.add('is-correct');
-      badgeEl.textContent = '🔑 Key Unlocked';
-      feedbackEl.textContent = `🎉 Correct! ${explanation}`;
+      badgeEl.replaceChildren(Icon('key', { size: 14 }), h('span', {}, 'Key Unlocked'));
+      feedbackEl.replaceChildren(
+        Icon('checkCircle', { size: 16 }),
+        h('span', {}, `Correct! ${explanation}`)
+      );
       feedbackEl.className = 'quiz-feedback is-visible is-ok';
       unlockKey(unitId);
     } else {
       clickedBtn.classList.add('is-wrong');
-      feedbackEl.textContent = 'Not quite yet — read the article above and try again!';
+      feedbackEl.textContent = 'Not quite yet — read the article above and try again.';
       feedbackEl.className = 'quiz-feedback is-visible is-err';
     }
   }

@@ -1,5 +1,5 @@
 import { h, highlightText } from '../../utils/dom.js';
-import { Badge, Button } from '../atoms/index.js';
+import { Badge, Button, Icon } from '../atoms/index.js';
 import { Card, SpeechBox, GrammarTip } from '../molecules/index.js';
 import { familyData } from '../../data/family.data.js';
 import { speak } from '../../utils/speech.js';
@@ -19,8 +19,8 @@ export function FamilyUnit({ setActiveAudio }) {
         'aria-pressed': String(member.id === activeMember.id),
         onclick: () => selectMember(member)
       },
-      h('span', { class: 'avatar-btn__emoji', 'aria-hidden': 'true' }, member.avatar),
-      h('span', {}, member.chip.split(' ')[1])
+      h('span', { class: 'avatar-btn__icon', 'aria-hidden': 'true' }, Icon(member.icon, { size: 22 })),
+      h('span', {}, member.label)
     )
   );
 
@@ -35,7 +35,7 @@ export function FamilyUnit({ setActiveAudio }) {
       text: fullStory,
       highlights: member.highlights,
       meta: [
-        Badge(`${member.avatar} ${member.name}`),
+        Badge(member.name, 'accent', member.icon),
         Badge(member.role, 'lavender')
       ]
     });
@@ -44,19 +44,19 @@ export function FamilyUnit({ setActiveAudio }) {
       h(
         'div',
         { class: 'family-pill-row' },
-        h('span', { class: 'family-pill-row__label' }, '⏰ Daily Routine'),
+        h('span', { class: 'family-pill-row__label inline-icon-text' }, Icon('clock', { size: 14 }), h('span', {}, 'Daily Routine')),
         h('p', {}, ...highlightText(member.routine, member.highlights))
       ),
       h(
         'div',
         { class: 'family-pill-row' },
-        h('span', { class: 'family-pill-row__label' }, '🧹 Household Chores'),
+        h('span', { class: 'family-pill-row__label inline-icon-text' }, Icon('checkSquare', { size: 14 }), h('span', {}, 'Household Chores')),
         h('p', {}, ...highlightText(member.chores, member.highlights))
       ),
       h(
         'div',
         { class: 'family-pill-row' },
-        h('span', { class: 'family-pill-row__label' }, '🎵 Free Time'),
+        h('span', { class: 'family-pill-row__label inline-icon-text' }, Icon('music', { size: 14 }), h('span', {}, 'Free Time')),
         h('p', {}, ...highlightText(member.freeTime, member.highlights))
       )
     );
@@ -77,9 +77,10 @@ export function FamilyUnit({ setActiveAudio }) {
   const dinnerBanner = h(
     'div',
     { class: 'dinner-banner' },
-    h('span', {}, `🍽️ ${familyData.dinnerBanner}`),
+    h('span', { class: 'inline-icon-text' }, Icon('utensils', { size: 20 }), h('span', {}, familyData.dinnerBanner)),
     Button({
-      label: '🔊',
+      icon: 'volume',
+      iconSize: 17,
       variant: 'ghost',
       size: 'sm',
       ariaLabel: 'Listen to dinner sentence',

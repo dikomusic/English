@@ -2,10 +2,6 @@ import { h, highlightText } from '../../utils/dom.js';
 import { Button } from '../atoms/index.js';
 import { speak, stop } from '../../utils/speech.js';
 
-/**
- * Displays an English sentence/passage with optional grammar highlights
- * and direct Listen in English / Slow pronunciation controls.
- */
 export function SpeechBox({ meta = [], text = '', highlights = [], onSpeakNotify = null, syncOnInit = false }) {
   let activeText = text;
   let initialized = false;
@@ -14,7 +10,9 @@ export function SpeechBox({ meta = [], text = '', highlights = [], onSpeakNotify
   const textEl = h('p', { class: 'speech-box__text', 'aria-live': 'polite' });
 
   const listenBtn = Button({
-    label: '🔊 Listen in English',
+    label: 'Listen in English',
+    icon: 'volume',
+    iconSize: 16,
     size: 'sm',
     onClick: () => {
       onSpeakNotify?.(activeText);
@@ -23,7 +21,9 @@ export function SpeechBox({ meta = [], text = '', highlights = [], onSpeakNotify
   });
 
   const slowBtn = Button({
-    label: '🐢 Slow',
+    label: 'Slow',
+    icon: 'speedSlow',
+    iconSize: 15,
     variant: 'secondary',
     size: 'sm',
     onClick: () => {
@@ -33,7 +33,8 @@ export function SpeechBox({ meta = [], text = '', highlights = [], onSpeakNotify
   });
 
   const stopBtn = Button({
-    label: '⏹',
+    icon: 'stop',
+    iconSize: 14,
     variant: 'secondary',
     size: 'sm',
     ariaLabel: 'Stop audio',

@@ -222,6 +222,17 @@
   color: var(--ink);
 }
 
+.qa-item__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.qa-item__speaker {
+  color: var(--accent);
+}
+
 /* === UNIT 7: LIFE IN FAMILY === */
 .family-avatars {
   display: grid;
@@ -246,9 +257,20 @@
   transition: all 0.18s ease;
 }
 
-.avatar-btn__emoji {
-  font-size: 1.7rem;
-  line-height: 1;
+.avatar-btn__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  display: grid;
+  place-items: center;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.avatar-btn[aria-pressed="true"] .avatar-btn__icon {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
 }
 
 .avatar-btn[aria-pressed="true"] {
@@ -307,7 +329,14 @@
   padding: 10px 6px;
   text-align: center;
   display: grid;
-  gap: 2px;
+  justify-items: center;
+  gap: 3px;
+}
+
+.stat-pill__icon {
+  color: var(--accent);
+  display: grid;
+  place-items: center;
 }
 
 .stat-pill__val {
@@ -378,6 +407,21 @@
   align-items: center;
   justify-content: space-between;
   font-size: 1.35rem;
+}
+
+.room-tile__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  display: grid;
+  place-items: center;
+}
+
+.room-tile[aria-pressed="true"] .room-tile__icon {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
 }
 
 .room-tile__name {
@@ -547,17 +591,29 @@
 }
 
 .nav-tab__icon {
-  font-size: 1.35rem;
-  line-height: 1.1;
+  display: grid;
+  place-items: center;
+  height: 24px;
 }
 
 .nav-tab__check {
   position: absolute;
-  top: 4px;
-  right: 8px;
-  font-size: 0.65rem;
+  top: 5px;
+  right: 9px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  display: grid;
+  place-items: center;
   opacity: 0;
   transition: opacity 0.2s ease;
+}
+
+.nav-tab[aria-current="page"] .nav-tab__check {
+  background: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
 }
 
 .nav-tab.is-unlocked .nav-tab__check {

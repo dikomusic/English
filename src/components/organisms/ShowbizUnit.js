@@ -1,5 +1,5 @@
 import { h } from '../../utils/dom.js';
-import { Badge } from '../atoms/index.js';
+import { Badge, Icon } from '../atoms/index.js';
 import { Card, ChipGroup, SpeechBox, GrammarTip } from '../molecules/index.js';
 import { showbizData } from '../../data/showbiz.data.js';
 
@@ -11,8 +11,10 @@ function LiveCountdown({ targetIso }) {
     const diff = Math.max(0, Math.floor((endTs - Date.now()) / 1000));
     if (diff <= 0) {
       container.replaceChildren(
-        h('div', { class: 'countdown__cell', style: { gridColumn: '1 / -1' } },
-          h('span', { class: 'countdown__num' }, '🍿 Premiere Time!'),
+        h(
+          'div',
+          { class: 'countdown__cell', style: { gridColumn: '1 / -1' } },
+          h('span', { class: 'countdown__num' }, 'Premiere Time!'),
           h('span', { class: 'countdown__label' }, 'Now playing at Central Cinema')
         )
       );
@@ -51,13 +53,19 @@ export function ShowbizUnit({ setActiveAudio }) {
   const { premiere, events, celebrity, grammarTip } = showbizData;
 
   const ticketCard = Card({
-    title: `🎟️ ${premiere.title}`,
+    title: premiere.title,
+    titleIcon: 'ticket',
     subtitle: premiere.subtitle,
-    badge: Badge(premiere.dateLabel, 'dark'),
+    badge: Badge(premiere.dateLabel, 'dark', 'calendar'),
     className: 'ticket-card',
     children: [
       LiveCountdown({ targetIso: premiere.dateIso }),
-      h('p', { class: 'ticket-card__sub' }, `⏰ ${premiere.meetNote}`)
+      h(
+        'p',
+        { class: 'ticket-card__sub inline-icon-text' },
+        Icon('clock', { size: 15 }),
+        h('span', {}, premiere.meetNote)
+      )
     ]
   });
 
@@ -65,15 +73,15 @@ export function ShowbizUnit({ setActiveAudio }) {
 
   const eventPicker = ChipGroup({
     label: 'Pick a December event to read & listen',
-    options: events.map(ev => ({ ...ev, label: ev.chip })),
+    options: events,
     onSelect: ev => {
       speechBox.update({
         text: ev.text,
         highlights: ev.highlights,
         meta: [
-          Badge(`📅 ${ev.when}`),
-          Badge(`⏰ ${ev.time}`, 'lavender'),
-          Badge(`📍 ${ev.place}`, 'lavender')
+          Badge(ev.when, 'accent', 'calendar'),
+          Badge(ev.time, 'lavender', 'clock'),
+          Badge(ev.place, 'lavender', 'mapPin')
         ]
       });
     }
@@ -88,12 +96,16 @@ export function ShowbizUnit({ setActiveAudio }) {
   const celebritySpeech = SpeechBox({
     text: celebrity.text,
     highlights: celebrity.highlights,
-    meta: [Badge(`🎂 ${celebrity.month}`), Badge(`📅 ${celebrity.date}`, 'lavender')],
+    meta: [
+      Badge(celebrity.month, 'accent', 'cake'),
+      Badge(celebrity.date, 'lavender', 'calendar')
+    ],
     onSpeakNotify: setActiveAudio
   });
 
   const freddieCard = Card({
-    title: `👑 Celebrity Birthday: ${celebrity.name}`,
+    title: `Celebrity Birthday: ${celebrity.name}`,
+    titleIcon: 'crown',
     subtitle: celebrity.role,
     className: 'freddie-card',
     children: [celebritySpeech]

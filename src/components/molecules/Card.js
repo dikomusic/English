@@ -1,6 +1,7 @@
 import { h } from '../../utils/dom.js';
+import { Icon } from '../atoms/index.js';
 
-export function Card({ title, subtitle = '', badge = null, tinted = false, className = '', children = [] }) {
+export function Card({ title, titleIcon = '', subtitle = '', subtitleIcon = '', badge = null, tinted = false, className = '', children = [] }) {
   const header = title || badge
     ? h(
         'div',
@@ -8,8 +9,22 @@ export function Card({ title, subtitle = '', badge = null, tinted = false, class
         h(
           'div',
           {},
-          title ? h('h3', {}, title) : null,
-          subtitle ? h('p', { class: 'card__sub' }, subtitle) : null
+          title
+            ? h(
+                'h3',
+                { class: titleIcon ? 'inline-icon-heading' : '' },
+                titleIcon ? Icon(titleIcon, { size: 22 }) : null,
+                h('span', {}, title)
+              )
+            : null,
+          subtitle
+            ? h(
+                'p',
+                { class: ['card__sub', subtitleIcon ? 'inline-icon-text' : ''] },
+                subtitleIcon ? Icon(subtitleIcon, { size: 15 }) : null,
+                h('span', {}, subtitle)
+              )
+            : null
         ),
         badge || null
       )

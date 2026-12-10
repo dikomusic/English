@@ -2,29 +2,30 @@ import { h } from '../../utils/dom.js';
 import { Button } from '../atoms/index.js';
 import { speak, stop } from '../../utils/speech.js';
 
-/**
- * Persistent floating audio dock pinned above the bottom navigation bar.
- * Always lets the user play/slow/stop the active section's English audio.
- */
 export function AudioBar({ getText }) {
   const waveEl = h('span', { class: 'wave', 'aria-hidden': 'true' }, h('span'), h('span'), h('span'));
-  const labelEl = h('span', { class: 'audio-dock__label' }, 'Audio in English ready');
+  const labelEl = h('span', { class: 'audio-dock__label' }, 'Listen in English');
 
   const playBtn = Button({
-    label: '🔊 Listen',
+    label: 'Listen',
+    icon: 'volume',
+    iconSize: 15,
     size: 'sm',
     onClick: () => speak(getText(), 0.94)
   });
 
   const slowBtn = Button({
-    label: '🐢 0.7x',
+    label: '0.7x',
+    icon: 'speedSlow',
+    iconSize: 15,
     variant: 'ghost',
     size: 'sm',
     onClick: () => speak(getText(), 0.68)
   });
 
   const stopBtn = Button({
-    label: '⏹',
+    icon: 'stop',
+    iconSize: 14,
     variant: 'ghost',
     size: 'sm',
     ariaLabel: 'Stop English audio',

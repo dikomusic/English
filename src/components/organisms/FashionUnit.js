@@ -1,5 +1,5 @@
 import { h } from '../../utils/dom.js';
-import { Badge, Button } from '../atoms/index.js';
+import { Badge, Button, Icon } from '../atoms/index.js';
 import { Card, ChipGroup, SpeechBox, GrammarTip } from '../molecules/index.js';
 import { fashionData } from '../../data/fashion.data.js';
 import { speak } from '../../utils/speech.js';
@@ -36,7 +36,7 @@ export function FashionUnit({ setActiveAudio }) {
 
     const sentence = `I really like ${demo} ${color.label} ${item.label}! ${subjBe} very ${adj}. I need ${objPron} in ${size.label} — the ${color.label} ${oneWord}!`;
 
-    previewBadge.textContent = item.icon;
+    previewBadge.replaceChildren(Icon(item.icon, { size: 30 }));
     previewBadge.style.backgroundColor = color.hex;
     previewBadge.style.color = color.id === 'white' ? '#1E293B' : '#FFFFFF';
     previewTitle.textContent = `${adj} ${color.label} ${item.label}`;
@@ -53,7 +53,7 @@ export function FashionUnit({ setActiveAudio }) {
 
   const itemGroup = ChipGroup({
     label: '1. Choose Clothing Item',
-    options: fashionData.items.map(it => ({ ...it, label: `${it.icon} ${it.label}` })),
+    options: fashionData.items,
     initialIndex: 0,
     onSelect: it => { state.item = it; renderSentence(); }
   });
@@ -80,7 +80,9 @@ export function FashionUnit({ setActiveAudio }) {
   });
 
   const randomBtn = Button({
-    label: '🎲 Surprise Outfit',
+    label: 'Surprise',
+    icon: 'shuffle',
+    iconSize: 15,
     variant: 'secondary',
     size: 'sm',
     onClick: () => {
@@ -119,8 +121,13 @@ export function FashionUnit({ setActiveAudio }) {
                 speak(full);
               }
             },
-            h('span', { class: 'qa-item__q' }, `🗣️ ${qa.q}`),
-            h('span', { class: 'qa-item__a' }, `💬 ${qa.a}  🔊`)
+            h('span', { class: 'qa-item__q inline-icon-text' }, Icon('message', { size: 15 }), h('span', {}, qa.q)),
+            h(
+              'span',
+              { class: 'qa-item__a qa-item__row' },
+              h('span', {}, qa.a),
+              Icon('volume', { size: 16, className: 'qa-item__speaker' })
+            )
           )
         )
       )

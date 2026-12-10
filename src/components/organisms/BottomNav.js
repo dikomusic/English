@@ -1,4 +1,5 @@
 import { h } from '../../utils/dom.js';
+import { Icon } from '../atoms/index.js';
 import { getUnlockedKeys } from '../../utils/store.js';
 
 export function BottomNav({ units, onSelect }) {
@@ -11,8 +12,8 @@ export function BottomNav({ units, onSelect }) {
         dataset: { unitId: unit.id },
         onclick: () => onSelect(unit.id)
       },
-      h('span', { class: 'nav-tab__check', 'aria-hidden': 'true' }, '🔑'),
-      h('span', { class: 'nav-tab__icon', 'aria-hidden': 'true' }, unit.icon),
+      h('span', { class: 'nav-tab__check', 'aria-hidden': 'true' }, Icon('key', { size: 11 })),
+      h('span', { class: 'nav-tab__icon', 'aria-hidden': 'true' }, Icon(unit.icon, { size: 21 })),
       h('span', {}, unit.tab)
     )
   );

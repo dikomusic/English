@@ -19,7 +19,9 @@ export function Header({ totalUnits = 5, onOpenCover }) {
         h('p', { class: 'mag-header__slogan' }, teamData.slogan)
       ),
       Button({
-        label: '📖 Magazine',
+        label: 'Magazine',
+        icon: 'bookOpen',
+        iconSize: 16,
         variant: 'ghost',
         size: 'sm',
         ariaLabel: 'Open full magazine cover and pages',
@@ -29,7 +31,7 @@ export function Header({ totalUnits = 5, onOpenCover }) {
     h(
       'div',
       { class: 'mag-header__badges' },
-      Badge('🔊 Audio in English', 'dark'),
+      Badge('Audio in English', 'dark', 'volume'),
       Badge('Units 5–9 · Top Notch', 'dark')
     ),
     progress

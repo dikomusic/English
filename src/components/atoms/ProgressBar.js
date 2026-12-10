@@ -1,8 +1,9 @@
 import { h } from '../../utils/dom.js';
+import { Icon } from './Icon.js';
 
 export function ProgressBar({ current = 0, total = 5 }) {
-  const labelEl = h('span', {});
-  const statusEl = h('span', {});
+  const labelEl = h('span', { class: 'inline-icon-text' });
+  const statusEl = h('span', { class: 'inline-icon-text' });
   const fillEl = h('div', { class: 'progress__fill' });
 
   const root = h(
@@ -14,8 +15,12 @@ export function ProgressBar({ current = 0, total = 5 }) {
 
   function update(count) {
     const pct = Math.min(100, Math.round((count / total) * 100));
-    labelEl.textContent = `🔑 ${count}/${total} Keys Unlocked`;
-    statusEl.textContent = count >= total ? 'All units mastered! 🏆' : `${pct}%`;
+    labelEl.replaceChildren(Icon('key', { size: 14 }), h('span', {}, `${count}/${total} Keys Unlocked`));
+    if (count >= total) {
+      statusEl.replaceChildren(Icon('award', { size: 14 }), h('span', {}, 'All units mastered'));
+    } else {
+      statusEl.replaceChildren(h('span', {}, `${pct}%`));
+    }
     fillEl.style.width = `${pct}%`;
   }
 

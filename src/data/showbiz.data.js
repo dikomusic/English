@@ -10,7 +10,8 @@ export const showbizData = {
   events: [
     {
       id: 'movie',
-      chip: '🎬 Movie',
+      label: 'Movie',
+      icon: 'film',
       title: 'Movie Premiere: Avengers: Doomsday',
       when: 'Wednesday, December 16th',
       time: '8:00 P.M. (Meet at 7:45 P.M.)',
@@ -21,7 +22,8 @@ export const showbizData = {
     },
     {
       id: 'concert',
-      chip: '🎸 Concert',
+      label: 'Concert',
+      icon: 'music',
       title: 'Queen Tribute Concert',
       when: 'Friday, December 18th',
       time: '8:30 P.M. (half past eight)',
@@ -32,7 +34,8 @@ export const showbizData = {
     },
     {
       id: 'game',
-      chip: '⚽ Soccer',
+      label: 'Soccer',
+      icon: 'ball',
       title: 'Big Soccer Game',
       when: 'Saturday, December 19th',
       time: '12:00 P.M. (noon)',
@@ -43,7 +46,8 @@ export const showbizData = {
     },
     {
       id: 'party',
-      chip: '🪩 Party',
+      label: 'Party',
+      icon: 'disc',
       title: 'Saturday Night Dance Party',
       when: 'Saturday night',
       time: '10:00 P.M. until midnight',

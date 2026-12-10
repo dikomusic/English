@@ -3,27 +3,33 @@ export const weekData = {
   weather: [
     {
       id: 'morning',
-      chip: '☀️ Morning',
+      label: 'Morning',
+      icon: 'sun',
       temp: '26°C · Sunny & Warm',
-      outfit: '👕 Light shirt (no heavy coat)',
+      outfit: 'Light shirt (no heavy coat)',
+      outfitIcon: 'shirt',
       theme: 'weather-morning',
       text: "How's the weather today? This morning it's sunny and warm, and it isn't raining! I'm wearing a light shirt, and I'm not wearing a heavy coat.",
       highlights: ["it's sunny", "isn't raining", "I'm wearing", "I'm not wearing"]
     },
     {
       id: 'afternoon',
-      chip: '☁️ Afternoon',
+      label: 'Afternoon',
+      icon: 'cloud',
       temp: '21°C · Cloudy & Windy',
-      outfit: '🌬️ Getting breezy',
+      outfit: 'Getting breezy',
+      outfitIcon: 'wind',
       theme: 'weather-afternoon',
       text: "This afternoon it's getting cloudy and a little windy.",
       highlights: ["it's getting"]
     },
     {
       id: 'tonight',
-      chip: '🌙 Tonight',
+      label: 'Tonight',
+      icon: 'moon',
       temp: '16°C · Cool Night',
-      outfit: '🧥 Grab a light jacket',
+      outfit: 'Grab a light jacket',
+      outfitIcon: 'jacket',
       theme: 'weather-tonight',
       text: "And tonight it's cool.",
       highlights: ["it's cool"]
@@ -32,28 +38,32 @@ export const weekData = {
   rightNow: [
     {
       id: 'me',
-      chip: '🎧 Me',
+      label: 'Me',
+      icon: 'headphones',
       status: 'Busy creating',
       text: "Right now, everyone is busy! I'm finishing my English magazine and listening to music.",
       highlights: ["I'm finishing", 'listening']
     },
     {
       id: 'mom',
-      chip: '🍲 Mom',
+      label: 'Mom',
+      icon: 'utensils',
       status: 'In the kitchen',
       text: 'My mom is making lunch in the kitchen.',
       highlights: ['is making']
     },
     {
       id: 'dad',
-      chip: '💼 Dad',
+      label: 'Dad',
+      icon: 'briefcase',
       status: 'At the office',
       text: 'My dad is working at the office.',
       highlights: ['is working']
     },
     {
       id: 'sister',
-      chip: '💻 Sister',
+      label: 'Sister',
+      icon: 'laptop',
       status: 'Not watching TV',
       text: "My sister isn't watching TV—she's studying for her class and checking her e-mail.",
       highlights: ["isn't watching", "she's studying", 'checking']
@@ -62,7 +72,8 @@ export const weekData = {
   plans: [
     {
       id: 'tomorrow',
-      chip: '🛍️ Tomorrow',
+      label: 'Tomorrow',
+      icon: 'shoppingBag',
       when: 'Tomorrow',
       place: 'At the mall',
       text: "Tomorrow, I'm going shopping at the mall.",
@@ -70,7 +81,8 @@ export const weekData = {
     },
     {
       id: 'dayafter',
-      chip: '🏃 Day after',
+      label: 'Day after',
+      icon: 'activity',
       when: 'The day after tomorrow',
       place: 'At the park',
       text: "The day after tomorrow, I'm exercising at the park.",
@@ -78,7 +90,8 @@ export const weekData = {
     },
     {
       id: 'saturday',
-      chip: '🍽️ Saturday',
+      label: 'Saturday',
+      icon: 'utensils',
       when: 'Saturday evening',
       place: 'Out with friends',
       text: 'On Saturday evening, my friends and I are going out for dinner.',
@@ -86,7 +99,8 @@ export const weekData = {
     },
     {
       id: 'sunday',
-      chip: '🧹 Sunday',
+      label: 'Sunday',
+      icon: 'home',
       when: 'Sunday',
       place: 'At home',
       text: 'On Sunday, my family is staying home and cleaning the house.',

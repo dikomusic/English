@@ -2,22 +2,22 @@ export const houseData = {
   address: '25 Ocean Street · Rio de Janeiro',
   intro: 'My dream house is in a quiet neighborhood in Rio de Janeiro, near the beach. Tap any room on the interactive map to explore!',
   stats: [
-    { icon: '🛏️', value: '3', label: 'Bedrooms' },
-    { icon: '🚿', value: '3', label: 'Bathrooms' },
-    { icon: '💻', value: '1', label: 'Tech Office' },
-    { icon: '🌴', value: 'Rio', label: 'Near Beach' }
+    { icon: 'bed', value: '3', label: 'Bedrooms' },
+    { icon: 'bath', value: '3', label: 'Bathrooms' },
+    { icon: 'monitor', value: '1', label: 'Tech Office' },
+    { icon: 'waves', value: 'Rio', label: 'Near Beach' }
   ],
   closingBanner: 'Three bedrooms, a big garden, and a quiet beach neighborhood: the perfect home for my family!',
   zones: [
-    { id: 'upstairs', label: '⬆️ Upstairs' },
-    { id: 'downstairs', label: '⬇️ Downstairs' },
-    { id: 'outside', label: '🌴 Outside & Area' }
+    { id: 'upstairs', label: 'Upstairs', icon: 'arrowUp' },
+    { id: 'downstairs', label: 'Downstairs', icon: 'arrowDown' },
+    { id: 'outside', label: 'Outside & Neighborhood', icon: 'compass' }
   ],
   rooms: [
     {
       id: 'office',
       zone: 'upstairs',
-      icon: '💻',
+      icon: 'monitor',
       shortName: 'Tech Office',
       title: 'My Work Room (Systems Engineer Office)',
       tag: 'Systems Engineer',
@@ -29,7 +29,7 @@ export const houseData = {
     {
       id: 'master',
       zone: 'upstairs',
-      icon: '🛏️',
+      icon: 'bed',
       shortName: 'Master Bedroom',
       title: 'Master Bedroom (My Wife & Me)',
       tag: 'Biggest Room',
@@ -40,7 +40,7 @@ export const houseData = {
     {
       id: 'kids',
       zone: 'upstairs',
-      icon: '🧸',
+      icon: 'lamp',
       shortName: "Kids' Bedrooms",
       title: "My Kids' Bedrooms (Daughter & Son)",
       tag: '2 Rooms',
@@ -51,7 +51,7 @@ export const houseData = {
     {
       id: 'living',
       zone: 'downstairs',
-      icon: '🛋️',
+      icon: 'sofa',
       shortName: 'Living Room',
       title: 'Cozy Living Room',
       tag: 'Family Time',
@@ -62,7 +62,7 @@ export const houseData = {
     {
       id: 'kitchen',
       zone: 'downstairs',
-      icon: '🍳',
+      icon: 'utensils',
       shortName: 'Modern Kitchen',
       title: 'Modern Kitchen',
       tag: 'Next to Living Room',
@@ -73,7 +73,7 @@ export const houseData = {
     {
       id: 'garden',
       zone: 'outside',
-      icon: '🔥',
+      icon: 'flame',
       shortName: 'Garden & BBQ',
       title: 'Big Garden & Barbecue Grill',
       tag: 'Weekends',
@@ -84,7 +84,7 @@ export const houseData = {
     {
       id: 'garage',
       zone: 'outside',
-      icon: '🚗',
+      icon: 'car',
       shortName: 'Garage',
       title: 'Private Garage',
       tag: 'Outside',
@@ -95,7 +95,7 @@ export const houseData = {
     {
       id: 'neighborhood',
       zone: 'outside',
-      icon: '🏖️',
+      icon: 'waves',
       shortName: '25 Ocean St.',
       title: 'A Quiet Neighborhood Near the Beach',
       tag: 'Rio de Janeiro',

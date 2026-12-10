@@ -14,7 +14,7 @@ export function UnitTemplate({ unit, introText, contentNodes, onOpenPage, setAct
       h(
         'div',
         { class: 'unit-hero__overlay' },
-        h('div', {}, Badge(`${unit.icon} ${unit.number}`, 'dark')),
+        h('div', {}, Badge(unit.number, 'dark', unit.icon)),
         h('h2', {}, unit.title),
         h('p', { class: 'unit-hero__sub' }, unit.subtitle)
       )
@@ -24,7 +24,8 @@ export function UnitTemplate({ unit, introText, contentNodes, onOpenPage, setAct
       { class: 'unit-hero__intro' },
       h('p', {}, introText),
       Button({
-        label: '🔊',
+        icon: 'volume',
+        iconSize: 17,
         variant: 'secondary',
         size: 'sm',
         ariaLabel: `Listen to ${unit.title} introduction`,

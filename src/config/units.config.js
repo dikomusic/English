@@ -2,7 +2,7 @@ export const UNITS = [
   {
     id: 'u5',
     number: 'Unit 5',
-    icon: '🎬',
+    icon: 'clapperboard',
     tab: 'Showbiz',
     title: 'Showbiz',
     subtitle: 'Big Events & Celebrity News',
@@ -21,7 +21,7 @@ export const UNITS = [
   {
     id: 'u6',
     number: 'Unit 6',
-    icon: '👗',
+    icon: 'hanger',
     tab: 'Are you in?',
     title: 'Are you in?',
     subtitle: 'New Fashion & Style Guide',
@@ -40,7 +40,7 @@ export const UNITS = [
   {
     id: 'u7',
     number: 'Unit 7',
-    icon: '🏡',
+    icon: 'users',
     tab: 'Family',
     title: 'Life in family',
     subtitle: 'A Typical Week & Household Chores',
@@ -59,7 +59,7 @@ export const UNITS = [
   {
     id: 'u8',
     number: 'Unit 8',
-    icon: '🌴',
+    icon: 'home',
     tab: 'House',
     title: 'My dream house',
     subtitle: '25 Ocean Street · Rio de Janeiro',
@@ -78,7 +78,7 @@ export const UNITS = [
   {
     id: 'u9',
     number: 'Unit 9',
-    icon: '⛅',
+    icon: 'cloudSun',
     tab: 'Plans',
     title: 'What are you up to?',
     subtitle: 'Weather, Activities & Weekend Plans',

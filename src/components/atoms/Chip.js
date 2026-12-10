@@ -1,6 +1,7 @@
 import { h } from '../../utils/dom.js';
+import { Icon } from './Icon.js';
 
-export function Chip({ label, onClick, pressed = false, swatch = null, swatchBorder = null, className = '' }) {
+export function Chip({ label, icon = '', onClick, pressed = false, swatch = null, swatchBorder = null, className = '' }) {
   return h(
     'button',
     {
@@ -18,6 +19,7 @@ export function Chip({ label, onClick, pressed = false, swatch = null, swatchBor
           }
         })
       : null,
+    icon ? Icon(icon, { size: 16 }) : null,
     h('span', {}, label)
   );
 }

@@ -1,12 +1,18 @@
 import { h } from '../../utils/dom.js';
+import { Icon } from './Icon.js';
 
-export function Button({ label, onClick, variant = 'primary', size = '', className = '', ariaLabel, children }) {
+export function Button({ label = '', icon = '', iconSize = 17, onClick, variant = 'primary', size = '', className = '', ariaLabel, children }) {
   const classes = ['btn'];
   if (variant === 'secondary') classes.push('btn--secondary');
   if (variant === 'ghost') classes.push('btn--ghost');
   if (size === 'sm') classes.push('btn--sm');
   if (size === 'icon') classes.push('btn--icon');
   if (className) classes.push(className);
+
+  const content = children || [
+    icon ? Icon(icon, { size: iconSize }) : null,
+    label ? h('span', {}, label) : null
+  ];
 
   return h(
     'button',
@@ -16,6 +22,6 @@ export function Button({ label, onClick, variant = 'primary', size = '', classNa
       onclick: onClick,
       'aria-label': ariaLabel || undefined
     },
-    children || label
+    content
   );
 }

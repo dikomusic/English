@@ -166,7 +166,9 @@
 }
 
 .quiz-feedback.is-visible {
-  display: block;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
   animation: fadeSlideUp 0.25s ease;
 }
 

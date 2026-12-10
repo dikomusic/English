@@ -1,15 +1,15 @@
 export const fashionData = {
   intro: 'Are you in style this season? Build your own fashion sentence with clothes, colors, sizes, and adjectives!',
   items: [
-    { id: 'jacket', label: 'jacket', icon: '🧥', plural: false },
-    { id: 'sweater', label: 'sweater', icon: '🧶', plural: false },
-    { id: 'dress', label: 'dress', icon: '👗', plural: false },
-    { id: 'shirt', label: 'shirt', icon: '👔', plural: false },
-    { id: 'blouse', label: 'blouse', icon: '👚', plural: false },
-    { id: 'skirt', label: 'skirt', icon: '🩰', plural: false },
-    { id: 'suit', label: 'suit', icon: '🤵', plural: false },
-    { id: 'pants', label: 'pants', icon: '👖', plural: true },
-    { id: 'shoes', label: 'shoes', icon: '👟', plural: true }
+    { id: 'jacket', label: 'jacket', icon: 'jacket', plural: false },
+    { id: 'sweater', label: 'sweater', icon: 'sweater', plural: false },
+    { id: 'dress', label: 'dress', icon: 'dress', plural: false },
+    { id: 'shirt', label: 'shirt', icon: 'shirt', plural: false },
+    { id: 'blouse', label: 'blouse', icon: 'blouse', plural: false },
+    { id: 'skirt', label: 'skirt', icon: 'skirt', plural: false },
+    { id: 'suit', label: 'suit', icon: 'suit', plural: false },
+    { id: 'pants', label: 'pants', icon: 'pants', plural: true },
+    { id: 'shoes', label: 'shoes', icon: 'shoes', plural: true }
   ],
   colors: [
     { id: 'black', label: 'black', hex: '#1F1B2E' },
