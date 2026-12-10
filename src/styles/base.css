@@ -1,0 +1,81 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* Subtle 2D editorial notebook grid matching the physical magazine */
+  background-image:
+    linear-gradient(to right, rgba(201, 191, 227, 0.30) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 191, 227, 0.30) 1px, transparent 1px);
+  background-size: 24px 24px;
+  min-height: 100dvh;
+  padding-bottom: calc(var(--nav-height) + 74px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+}
+
+#app {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  position: relative;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  line-height: 1.02;
+}
+
+h1 {
+  font-size: clamp(3.3rem, 11vw, 4.4rem);
+}
+
+h2 {
+  font-size: clamp(2.5rem, 8.5vw, 3.2rem);
+  color: var(--accent-dark);
+}
+
+h3 {
+  font-size: clamp(1.75rem, 6vw, 2.1rem);
+  color: var(--brand-dark);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+summary {
+  font-family: var(--font-sans);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--brand-deep);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
